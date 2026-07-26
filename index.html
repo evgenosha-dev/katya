@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Ани ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', serif;
+    color: #7a4a63;
+    background: linear-gradient(135deg, #fff0f6, #ffe3ee, #f3e8ff, #ede4f9, #fff5f9);
+    background-size: 300% 300%;
+    animation: bgShift 18s ease infinite;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 40px 20px;
+  }
+
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+
+  /* ---------- Декоративные слои ---------- */
+  .bokeh-circle {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+    animation: floatBokeh 14s ease-in-out infinite;
+  }
+  @keyframes floatBokeh {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-40px); }
+  }
+
+  .twinkle {
+    position: fixed;
+    border-radius: 50%;
+    background: #f8bbd0;
+    box-shadow: 0 0 6px 2px rgba(248, 187, 208, .8);
+    z-index: 1;
+    pointer-events: none;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(.7); }
+    50%      { opacity: 1;   transform: scale(1.2); }
+  }
+
+  .falling-star {
+    position: fixed;
+    top: -6vh;
+    z-index: 3;
+    pointer-events: none;
+    text-shadow: 0 0 6px currentColor, 0 0 14px currentColor;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    0%   { transform: translate(0, -10vh) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translate(var(--sway), 112vh) rotate(300deg); opacity: 0; }
+  }
+
+  /* ---------- Контент ---------- */
+  .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    max-width: 640px;
+  }
+
+  .fade-up { opacity: 0; animation: fadeUp 1s ease forwards; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .subtitle {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    font-style: italic;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ad6a92;
+  }
+
+  .name {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(4rem, 16vw, 8rem);
+    line-height: 1.1;
+    background: linear-gradient(120deg, #ec407a, #ab47bc, #f48fb1, #ec407a);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 18px rgba(236, 64, 122, .25));
+    animation: fadeUp 1s ease forwards, shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 300% center; } }
+
+  /* ---------- Сердце ---------- */
+  .heart-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+  }
+
+  .ring {
+    position: absolute;
+    width: 130px; height: 130px;
+    left: 50%; top: 50%;
+    margin: -65px 0 0 -65px;
+    border-radius: 50%;
+    border: 2px solid rgba(244, 143, 177, .55);
+    animation: ringPulse 2.4s ease-out infinite;
+  }
+  .ring.delay { animation-delay: 1.2s; }
+  @keyframes ringPulse {
+    0%   { transform: scale(.6); opacity: .9; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+
+  .heart {
+    cursor: pointer;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    transform-origin: center;
+    filter: drop-shadow(0 0 22px rgba(236, 64, 122, .45));
+    transition: filter .3s;
+  }
+  .heart:hover { filter: drop-shadow(0 0 32px rgba(236, 64, 122, .65)); }
+  .heart.fast  { animation-duration: .7s; }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    10% { transform: scale(1.18); }
+    20% { transform: scale(1); }
+    30% { transform: scale(1.18); }
+    45% { transform: scale(1); }
+  }
+
+  .sparkle {
+    position: absolute;
+    color: #ce93d8;
+    text-shadow: 0 0 8px currentColor;
+    animation: twinkle 2.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .s1 { top: 8%;  left: 12%;  font-size: 18px; }
+  .s2 { top: 15%; right: 8%;  font-size: 14px; animation-delay: .6s; }
+  .s3 { bottom: 10%; left: 8%; font-size: 13px; animation-delay: 1.1s; }
+  .s4 { bottom: 6%; right: 14%; font-size: 17px; animation-delay: 1.5s; }
+
+  /* ---------- Кнопка ---------- */
+  .btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 15px 44px;
+    border: none;
+    border-radius: 60px;
+    background: linear-gradient(135deg, #f48fb1, #ce93d8);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(244, 143, 177, .5);
+    transition: transform .3s, box-shadow .3s, opacity .4s;
+  }
+  .btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 32px rgba(244, 143, 177, .65);
+  }
+  .btn.hide { opacity: 0; pointer-events: none; transform: scale(.9); }
+
+  /* ---------- Сообщение ---------- */
+  .message {
+    opacity: 0;
+    transform: translateY(30px) scale(.95);
+    pointer-events: none;
+    transition: all .9s cubic-bezier(.22, 1, .36, 1);
+    display: none;
+  }
+  .message.show {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .message-inner {
+    background: rgba(255, 255, 255, .65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 26px;
+    padding: 38px 42px;
+    box-shadow: 0 20px 60px rgba(171, 71, 188, .18);
+    max-width: 540px;
+  }
+
+  .message h2 {
+    font-family: 'Marck Script', cursive;
+    font-size: 2.3rem;
+    color: #c2185b;
+    margin-bottom: 16px;
+  }
+
+  .message p {
+    font-size: 1.2rem;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .message .sign {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.5rem;
+    color: #ab47bc;
+    margin-bottom: 0;
+  }
+
+  .heart-divider {
+    color: #f48fb1;
+    font-size: 1.1rem;
+    letter-spacing: 8px;
+    margin: 6px 0 14px;
+  }
+
+  /* ---------- Взрыв сердечек ---------- */
+  .burst-heart {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    text-shadow: 0 0 8px currentColor;
+    animation: burst 1.5s ease-out forwards;
+  }
+  @keyframes burst {
+    0%   { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.3); opacity: 0; }
+  }
+
+  footer {
+    position: fixed;
+    bottom: 14px;
+    width: 100%;
+    text-align: center;
+    font-style: italic;
+    font-size: .95rem;
+    color: rgba(173, 106, 146, .65);
+    z-index: 2;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+  <main class="content">
+    <p class="subtitle fade-up" style="animation-delay:.2s">Самой любимой и нежной</p>
+    <h1 class="name" style="animation-delay:.5s">Аня</h1>
+
+    <div class="heart-wrap fade-up" style="animation-delay:.9s">
+      <div class="ring"></div>
+      <div class="ring delay"></div>
+      <div class="heart" id="heart" title="Нажми на меня">
+        <svg viewBox="0 0 32 29.6" width="115" height="106">
+          <defs>
+            <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#f06292"/>
+              <stop offset="50%"  stop-color="#ec407a"/>
+              <stop offset="100%" stop-color="#ab47bc"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#hg)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4
+            c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+          <ellipse cx="10" cy="7" rx="5" ry="3" fill="#fff" opacity=".35" transform="rotate(-20 10 7)"/>
+        </svg>
+      </div>
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">✦</span>
+      <span class="sparkle s4">✧</span>
+    </div>
+
+    <button class="btn fade-up" id="openBtn" style="animation-delay:1.3s">Открой сюрприз 💌</button>
+
+    <div class="message" id="message">
+      <div class="message-inner">
+        <h2>Аня, любовь моя!</h2>
+        <div class="heart-divider">♥ ♥ ♥</div>
+        <p>Ты — самое светлое и прекрасное, что есть в моей жизни. Каждый день рядом с тобой похож на маленькое чудо: твоя улыбка согревает сильнее солнца, а твои глаза — мой самый любимый вид.</p>
+        <p>Спасибо тебе за нежность, заботу и за то, что ты рядом. Ты — моё вдохновение, моё спокойствие и моё счастье.</p>
+        <p>Люблю тебя бесконечно — сегодня, завтра и всегда!</p>
+        <p class="sign">— твой, навсегда 💕</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>Сделано с любовью ♥</footer>
+
+<script>
+  /* ---------- Мягкие боке-круги на фоне ---------- */
+  const bokehData = [
+    { size: 280, left: '5%',  top: '10%', color: 'rgba(244,143,177,.30)', delay: 0 },
+    { size: 340, right: '4%', top: '55%', color: 'rgba(206,147,216,.28)', delay: 2 },
+    { size: 220, left: '12%', top: '65%', color: 'rgba(255,255,255,.55)', delay: 4 },
+    { size: 260, right: '15%', top: '5%', color: 'rgba(248,187,208,.30)', delay: 6 }
+  ];
+  bokehData.forEach(b => {
+    const d = document.createElement('div');
+    d.className = 'bokeh-circle';
+    d.style.width = d.style.height = b.size + 'px';
+    if (b.left)  d.style.left  = b.left;
+    if (b.right) d.style.right = b.right;
+    d.style.top = b.top;
+    d.style.background = b.color;
+    d.style.animationDelay = b.delay + 's';
+    document.body.appendChild(d);
+  });
+
+  /* ---------- Мерцающие звёздочки ---------- */
+  for (let i = 0; i < 35; i++) {
+    const s = document.createElement('div');
+    s.className = 'twinkle';
+    const size = Math.random() * 3 + 2;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top  = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.animationDuration = (2 + Math.random() * 2.5) + 's';
+    document.body.appendChild(s);
+  }
+
+  /* ---------- Падающие звёзды (и иногда сердечки) ---------- */
+  const starSymbols = ['✦', '✧', '⋆', '✩'];
+  const starColors  = ['#f48fb1', '#ce93d8', '#f8bbd0', '#e1bee7', '#ba68c8'];
+
+  function createFalling() {
+    const el = document.createElement('div');
+    el.className = 'falling-star';
+    const isHeart = Math.random() < 0.22;
+    el.textContent = isHeart ? '♥' : starSymbols[Math.floor(Math.random() * starSymbols.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (Math.random() * 12 + 9) + 'px';
+    el.style.color = isHeart ? '#f06292' : starColors[Math.floor(Math.random() * starColors.length)];
+    const duration = Math.random() * 6 + 6;
+    el.style.animationDuration = duration + 's';
+    el.style.setProperty('--sway', (Math.random() * 120 - 60) + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000);
+  }
+  setInterval(createFalling, 380);
+  for (let i = 0; i < 6; i++) setTimeout(createFalling, i * 250);
+
+  /* ---------- Взрыв сердечек ---------- */
+  function burstHearts(x, y, count = 14) {
+    const colors = ['#ec407a', '#f48fb1', '#ab47bc', '#f06292', '#ce93d8'];
+    for (let i = 0; i < count; i++) {
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.textContent = '♥';
+      h.style.left = x + 'px';
+      h.style.top  = y + 'px';
+      h.style.color = colors[Math.floor(Math.random() * colors.length)];
+      h.style.fontSize = (12 + Math.random() * 14) + 'px';
+      const angle = Math.random() * Math.PI * 2;
+      const dist  = 80 + Math.random() * 130;
+      h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      h.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1600);
+    }
+  }
+
+  /* ---------- Сердце: ускорение пульса + сердечки при клике ---------- */
+  const heart = document.getElementById('heart');
+  heart.addEventListener('click', () => {
+    const r = heart.getBoundingClientRect();
+    burstHearts(r.left + r.width / 2, r.top + r.height / 2, 10);
+    heart.classList.add('fast');
+    setTimeout(() => heart.classList.remove('fast'), 2500);
+  });
+
+  /* ---------- Кнопка-сюрприз ---------- */
+  const btn = document.getElementById('openBtn');
+  const message = document.getElementById('message');
+
+  btn.addEventListener('click', () => {
+    const rb = btn.getBoundingClientRect();
+    burstHearts(rb.left + rb.width / 2, rb.top + rb.height / 2, 16);
+    const rh = heart.getBoundingClientRect();
+    burstHearts(rh.left + rh.width / 2, rh.top + rh.height / 2, 10);
+    heart.classList.add('fast');
+
+    btn.classList.add('hide');
+    setTimeout(() => {
+      btn.style.display = 'none';
+      message.style.display = 'block';
+      requestAnimationFrame(() => requestAnimationFrame(() => message.classList.add('show')));
+      setTimeout(() => message.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+    }, 400);
+
+    // Дождик из звёзд в честь открытия
+    for (let i = 0; i < 14; i++) setTimeout(createFalling, i * 120);
+  });
+</script>
+</body>
+</html>
